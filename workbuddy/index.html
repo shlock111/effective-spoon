@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0c111c" />
+<meta name="format-detection" content="telephone=no" />
+<title>霍建宏 · 个人简历</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-deep: #1d4ed8;
+    --primary-soft: rgba(37, 99, 235, 0.10);
+    --accent: #f59e0b;
+    --accent-soft: rgba(245, 158, 11, 0.12);
+    --bg: #f5f7fb;
+    --surface: #ffffff;
+    --surface-2: #eef1f7;
+    --text: #16202e;
+    --text-2: #52606f;
+    --text-3: #8a94a3;
+    --border: #e4e8f0;
+    --shadow: 0 1px 2px rgba(20, 32, 54, 0.05), 0 8px 24px rgba(20, 32, 54, 0.06);
+    --shadow-lg: 0 2px 6px rgba(20, 32, 54, 0.06), 0 18px 44px rgba(20, 32, 54, 0.12);
+    --grad: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --nav-h: 64px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --primary: #5b8cff;
+      --primary-deep: #4f7df0;
+      --primary-soft: rgba(91, 140, 255, 0.14);
+      --accent: #fbbf24;
+      --accent-soft: rgba(251, 191, 36, 0.14);
+      --bg: #0c111c;
+      --surface: #151b28;
+      --surface-2: #1c2333;
+      --text: #e7ecf5;
+      --text-2: #a6b0c2;
+      --text-3: #6b7486;
+      --border: #263043;
+      --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 8px 24px rgba(0,0,0,0.35);
+      --shadow-lg: 0 2px 6px rgba(0,0,0,0.4), 0 18px 44px rgba(0,0,0,0.5);
+      --grad: linear-gradient(135deg, #5b8cff 0%, #8b5cf6 100%);
+    }
+  }
+  [data-theme="light"] {
+    --primary: #2563eb;
+    --primary-deep: #1d4ed8;
+    --primary-soft: rgba(37, 99, 235, 0.10);
+    --accent: #f59e0b;
+    --accent-soft: rgba(245, 158, 11, 0.12);
+    --bg: #f5f7fb;
+    --surface: #ffffff;
+    --surface-2: #eef1f7;
+    --text: #16202e;
+    --text-2: #52606f;
+    --text-3: #8a94a3;
+    --border: #e4e8f0;
+    --shadow: 0 1px 2px rgba(20, 32, 54, 0.05), 0 8px 24px rgba(20, 32, 54, 0.06);
+    --shadow-lg: 0 2px 6px rgba(20, 32, 54, 0.06), 0 18px 44px rgba(20, 32, 54, 0.12);
+    --grad: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+  }
+  [data-theme="dark"] {
+    --primary: #5b8cff;
+    --primary-deep: #4f7df0;
+    --primary-soft: rgba(91, 140, 255, 0.14);
+    --accent: #fbbf24;
+    --accent-soft: rgba(251, 191, 36, 0.14);
+    --bg: #0c111c;
+    --surface: #151b28;
+    --surface-2: #1c2333;
+    --text: #e7ecf5;
+    --text-2: #a6b0c2;
+    --text-3: #6b7486;
+    --border: #263043;
+    --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 8px 24px rgba(0,0,0,0.35);
+    --shadow-lg: 0 2px 6px rgba(0,0,0,0.4), 0 18px 44px rgba(0,0,0,0.5);
+    --grad: linear-gradient(135deg, #5b8cff 0%, #8b5cf6 100%);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; background: var(--bg); }
+  body {
+    font-family: var(--font);
+    background: transparent;
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    transition: background .25s ease, color .25s ease;
+  }
+  #aurora {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    z-index: -2; pointer-events: none;
+  }
+  #aurora-overlay {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: var(--bg); opacity: 0.72;
+    transition: background .25s ease, opacity .25s ease;
+  }
+  a { color: var(--primary); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ---------- Nav (minimal) ---------- */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h);
+    display: flex; align-items: center; gap: 12px;
+    padding: 0 clamp(16px, 4vw, 40px);
+    background: color-mix(in srgb, var(--surface) 82%, transparent);
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+  }
+  .nav-brand {
+    font-weight: 800; font-size: 18px; letter-spacing: .5px;
+    background: var(--grad);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    white-space: nowrap;
+  }
+  .nav-links { display: flex; gap: 4px; margin-left: auto; align-items: center; }
+  .nav-links a {
+    color: var(--text-2); font-size: 14px; font-weight: 500;
+    padding: 7px 12px; border-radius: 9px; transition: all .18s ease;
+  }
+  .nav-links a:hover { color: var(--primary); background: var(--primary-soft); text-decoration: none; }
+  .nav-actions { display: flex; gap: 8px; align-items: center; margin-left: 8px; }
+  .icon-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border-radius: 12px;
+    border: 1px solid var(--border); background: var(--surface);
+    color: var(--text-2); cursor: pointer; transition: all .18s ease;
+  }
+  .icon-btn:hover { color: var(--primary); border-color: var(--primary); transform: translateY(-1px); }
+  .icon-btn svg { width: 18px; height: 18px; }
+  .nav .mobile-menu { display: none; }
+  /* PDF export button (black pill) */
+  .pdf-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #000; color: #fff; border: none; cursor: pointer;
+    font-family: inherit; font-size: 14px; font-weight: 600;
+    min-height: 44px; padding: 11px 20px; border-radius: 8px; transition: all .18s ease;
+  }
+  .pdf-btn:hover { background: #1f1f1f; transform: translateY(-1px); }
+  .pdf-btn svg { width: 16px; height: 16px; }
+  [data-theme="dark"] .pdf-btn { background: #f1f1f1; color: #0a0a0a; }
+  [data-theme="dark"] .pdf-btn:hover { background: #ffffff; }
+
+  /* ---------- Layout ---------- */
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px); }
+  section { padding: 64px 0 8px; scroll-margin-top: calc(var(--nav-h) + 16px); }
+  .section-head { margin-bottom: 28px; }
+  .section-tag {
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--primary); background: var(--primary-soft);
+    padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;
+  }
+  .section-title { font-size: clamp(24px, 3vw, 32px); font-weight: 800; letter-spacing: .3px; }
+  .section-desc { color: var(--text-2); font-size: 15px; margin-top: 6px; max-width: 640px; }
+
+  /* ---------- Hero (minimal portfolio style) ---------- */
+  .hero {
+    position: relative; padding: calc(var(--nav-h) + 40px) 0 64px; overflow: hidden;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(600px 320px at 12% -10%, var(--primary-soft), transparent 70%),
+      radial-gradient(520px 300px at 90% 10%, var(--accent-soft), transparent 70%);
+  }
+  .hero-inner { position: relative; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .tag-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12.5px; font-weight: 700; letter-spacing: .8px;
+    padding: 7px 14px; border-radius: 6px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  .tag-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; flex-shrink: 0; }
+  .tag-pill.dark { background: #0a0a0a; color: #fff; }
+  .tag-pill.light { background: #fff; color: #0a0a0a; border: 1px solid #e5e7eb; }
+  [data-theme="dark"] .tag-pill.dark { background: rgba(255,255,255,.12); color: #e7ecf5; }
+  [data-theme="dark"] .tag-pill.light { background: rgba(255,255,255,.07); color: #e7ecf5; border-color: rgba(255,255,255,.18); }
+  .hero-version {
+    font-size: 12px; font-weight: 600; letter-spacing: 6px;
+    color: var(--text-3); text-transform: uppercase; margin-bottom: 20px;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  .hero-title-row {
+    display: flex; align-items: center; gap: 36px; flex-wrap: wrap;
+  }
+  .hero-name {
+    font-size: clamp(64px, 11vw, 140px); font-weight: 900; line-height: .95;
+    letter-spacing: -2px; color: var(--text); display: inline-flex; align-items: flex-end; gap: 6px;
+  }
+  .hero-name .dot {
+    display: inline-block; width: .32em; height: .32em; border-radius: 50%;
+    background: #ff5a1f; margin-bottom: .08em;
+  }
+  .hero-avatar {
+    width: clamp(100px, 11vw, 140px); height: clamp(100px, 11vw, 140px);
+    border-radius: 50%; overflow: hidden; flex-shrink: 0;
+    box-shadow: 0 10px 30px rgba(0,0,0,.12), 0 2px 6px rgba(0,0,0,.06);
+    background: #e5e7eb;
+  }
+  [data-theme="dark"] .hero-avatar { background: #2a3347; box-shadow: 0 10px 30px rgba(0,0,0,.5), 0 2px 6px rgba(0,0,0,.3); }
+  .hero-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-motto {
+    font-size: clamp(24px, 3.2vw, 36px); font-weight: 800; color: var(--text-3);
+    margin-top: 24px; letter-spacing: -.5px;
+  }
+  .hero-desc {
+    margin-top: 22px; color: var(--text-2); font-size: 16px; max-width: 620px; line-height: 1.7;
+  }
+  .hero-desc b { color: var(--text); font-weight: 700; }
+
+  .hero-contact {
+    margin-top: 36px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 28px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 720px;
+  }
+  .hc-item { display: flex; flex-direction: column; gap: 8px; }
+  .hc-label { font-size: 13px; color: var(--text-3); font-weight: 500; }
+  .hc-value { font-size: 16.5px; color: var(--text); font-weight: 700; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .2px; word-break: break-all; }
+
+  /* ---------- Highlights ---------- */
+  .hl-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .hl-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 22px 20px; box-shadow: var(--shadow); transition: transform .2s ease, box-shadow .2s ease;
+    position: relative; overflow: hidden;
+  }
+  .hl-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+  .hl-card .metric {
+    font-size: 34px; font-weight: 900; line-height: 1;
+    background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hl-card .metric b { font-size: 20px; }
+  .hl-card .label { font-weight: 700; font-size: 15px; margin-top: 10px; }
+  .hl-card .desc { font-size: 13px; color: var(--text-2); margin-top: 4px; }
+
+  /* ---------- Tabs ---------- */
+  .tabs { display: flex; gap: 6px; border-bottom: 2px solid var(--border); margin-bottom: 24px; overflow-x: auto; }
+  .tab {
+    appearance: none; background: none; border: none; cursor: pointer; font-family: inherit;
+    font-size: 15px; font-weight: 600; color: var(--text-2); padding: 10px 18px;
+    position: relative; white-space: nowrap; transition: color .18s ease;
+  }
+  .tab::after {
+    content: ""; position: absolute; left: 14px; right: 14px; bottom: -2px; height: 3px;
+    border-radius: 3px 3px 0 0; background: var(--grad); transform: scaleX(0);
+    transition: transform .2s ease; transform-origin: left;
+  }
+  .tab:hover { color: var(--primary); }
+  .tab[aria-selected="true"] { color: var(--primary); }
+  .tab[aria-selected="true"]::after { transform: scaleX(1); }
+  .tab-panel { display: none; }
+  .tab-panel[aria-hidden="false"] { display: block; animation: fadeUp .3s ease; }
+
+  /* ---------- Timeline / Exp ---------- */
+  .exp-item {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 24px; box-shadow: var(--shadow); margin-bottom: 18px;
+  }
+  .exp-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; }
+  .exp-title { font-size: 18px; font-weight: 800; }
+  .exp-sub { color: var(--primary); font-weight: 600; font-size: 14.5px; }
+  .exp-date { margin-left: auto; font-size: 13px; color: var(--text-3); font-weight: 600; }
+  .exp-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .exp-tags span { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--surface-2); color: var(--text-2); }
+  .exp-list { list-style: none; margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .exp-list li { position: relative; padding-left: 20px; font-size: 14.5px; color: var(--text-2); }
+  .exp-list li::before {
+    content: ""; position: absolute; left: 4px; top: 10px; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--primary);
+  }
+  .exp-list li b { color: var(--text); font-weight: 600; }
+  .exp-empty { background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); padding: 36px; text-align: center; color: var(--text-3); }
+
+  /* ---------- Projects ---------- */
+  .proj-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  .proj-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 24px; box-shadow: var(--shadow); transition: transform .2s ease, box-shadow .2s ease;
+    display: flex; flex-direction: column;
+  }
+  .proj-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .proj-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+  .proj-icon {
+    width: 44px; height: 44px; border-radius: 12px; background: var(--grad);
+    display: flex; align-items: center; justify-content: center; color: #fff; flex-shrink: 0;
+  }
+  .proj-icon svg { width: 22px; height: 22px; }
+  .proj-name { font-size: 17px; font-weight: 800; }
+  .proj-role { font-size: 13px; color: var(--text-3); }
+  .proj-date { margin-left: auto; font-size: 12.5px; color: var(--text-3); font-weight: 600; }
+  .proj-stack { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 4px; }
+  .proj-stack span { font-size: 12px; font-weight: 600; color: var(--primary); background: var(--primary-soft); padding: 3px 10px; border-radius: 7px; }
+  .proj-result { margin-top: 12px; font-size: 13.5px; font-weight: 600; color: var(--accent); }
+  .proj-links { display: flex; gap: 10px; margin-top: 12px; }
+  .proj-links a { font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; }
+  .proj-links a svg { width: 14px; height: 14px; }
+
+  /* ---------- Skills ---------- */
+  .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .skill-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
+  .skill-card h3 { font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+  .skill-card h3 .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--grad); }
+  .skill-row { margin-bottom: 14px; }
+  .skill-row:last-child { margin-bottom: 0; }
+  .skill-row .name { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  .skill-row .name em { font-style: normal; color: var(--text-3); font-weight: 500; font-size: 12.5px; }
+  .bar { height: 7px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: var(--grad); width: 0; transition: width 1s cubic-bezier(.2,.7,.2,1); }
+  .skill-badge-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-badge-row .badge { cursor: default; }
+
+  /* ---------- Interests & Life ---------- */
+  .section-title.with-bar { position: relative; padding-left: 18px; }
+  .section-title.with-bar::before {
+    content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+    width: 5px; height: 1em; border-radius: 3px;
+    background: linear-gradient(180deg, var(--primary), #22d3ee);
+  }
+  .interests-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px 28px;
+    box-shadow: var(--shadow);
+    display: flex; flex-wrap: wrap; gap: 10px;
+  }
+  .interest-tag {
+    display: inline-block;
+    background: #0a0a0a;
+    color: #f5f7fb;
+    font-size: 13.5px; font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.08);
+    transition: transform .18s ease, background .18s ease, border-color .18s ease;
+  }
+  .interest-tag:hover { transform: translateY(-2px); background: #1a1a1a; border-color: var(--primary); }
+
+  /* ---------- Depth Carousel (3D, native) ---------- */
+  .dc-root {
+    position: relative;
+    width: 100%;
+    height: clamp(360px, 50vw, 480px);
+    min-height: 340px;
+    cursor: grab;
+    user-select: none; -webkit-user-select: none;
+    perspective-origin: 50% 50%;
+    outline: none;
+  }
+  .dc-root:active { cursor: grabbing; }
+  .dc-root:focus-visible { outline: 2px solid rgba(255,255,255,.5); outline-offset: 4px; border-radius: 12px; }
+  .dc-stage { position: absolute; inset: 0; transform-style: preserve-3d; }
+  .dc-card {
+    position: absolute; left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    transform-origin: center;
+    background: #0b0d12;
+    overflow: hidden;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,.65), 0 8px 20px -10px rgba(0,0,0,.5);
+    will-change: transform, opacity, filter;
+    cursor: pointer;
+  }
+  .dc-card img {
+    display: block; width: 100%; height: 100%;
+    object-fit: cover; pointer-events: none;
+    -webkit-user-drag: none; user-select: none;
+  }
+  .dc-tint { position: absolute; inset: 0; opacity: 0; mix-blend-mode: multiply; pointer-events: none; }
+  .dc-nav {
+    position: absolute; top: 50%; z-index: 3000;
+    width: 44px; height: 44px;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.2);
+    background: rgba(18,20,26,.55);
+    color: #fff;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: background .2s, border-color .2s, transform .15s;
+    font-family: inherit; padding: 0;
+  }
+  .dc-nav:hover { border-color: rgba(255,255,255,.4); background: rgba(28,31,40,.85); }
+  .dc-nav:active { transform: translateY(-50%) scale(.95); }
+  .dc-prev { left: 16px; }
+  .dc-next { right: 16px; }
+  .dc-nav svg { width: 20px; height: 20px; }
+  .dc-indicators {
+    position: absolute; bottom: 16px; left: 50%;
+    transform: translateX(-50%);
+    z-index: 3000;
+    display: flex; gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(14,16,22,.4);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  }
+  .dc-dot {
+    width: 7px; height: 7px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.3);
+    border: none; cursor: pointer; padding: 0;
+    transition: width .25s ease, background .25s ease;
+    font-family: inherit;
+  }
+  .dc-dot.active { width: 22px; background: #fff; }
+
+  /* ---------- Education & Certs ---------- */
+  .edu-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
+  .edu-card .line { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 12px; align-items: baseline; }
+  .edu-school { font-size: 18px; font-weight: 800; }
+  .edu-major { color: var(--primary); font-weight: 600; }
+  .edu-date { margin-left: auto; font-size: 13px; color: var(--text-3); font-weight: 600; }
+  .edu-courses { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+  .edu-courses li { font-size: 12.5px; padding: 4px 11px; border-radius: 7px; background: var(--surface-2); color: var(--text-2); }
+  .cert-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .cert-list li {
+    display: flex; align-items: center; gap: 12px; background: var(--surface);
+    border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px 16px; box-shadow: var(--shadow);
+  }
+  .cert-list li .cert-ico { width: 36px; height: 36px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .cert-list li .cert-ico svg { width: 19px; height: 19px; }
+  .cert-list li .c-name { font-weight: 700; font-size: 14.5px; }
+  .cert-list li .c-date { font-size: 12.5px; color: var(--text-3); }
+  .cert-list li.cert-trigger { position: relative; cursor: pointer; z-index: 1; }
+  .cert-list li.cert-trigger > * { position: relative; z-index: 3; }
+  .cert-list li.cert-trigger::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,.97) 50%, transparent 100%);
+    transform: scaleX(0); transform-origin: center;
+    z-index: 1; pointer-events: none;
+    transition: transform .25s ease;
+  }
+  .cert-list li.cert-trigger.sweep::before { animation: certSweep .55s cubic-bezier(.2,.7,.2,1); }
+  @keyframes certSweep { 0% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
+  .cert-list li.cert-trigger.sweep .c-name { color: var(--primary); }
+  .cert-list li.cert-trigger.sweep .c-date { color: var(--text); }
+  .cert-list li.cert-trigger.sweep .cert-ico { color: var(--primary); background: var(--primary-soft); }
+  .cert-display {
+    width: 100%;
+    max-width: 520px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    display: block;
+    margin-top: 14px;
+  }
+
+  /* ---------- Summary ---------- */
+  .summary-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
+  .summary-card ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .summary-card li { position: relative; padding-left: 24px; font-size: 14.5px; color: var(--text-2); }
+  .summary-card li::before { content: "◆"; position: absolute; left: 2px; top: 0; font-size: 11px; color: var(--primary); }
+  .summary-card li b { color: var(--text); }
+
+  /* ---------- Footer ---------- */
+  footer { border-top: 1px solid var(--border); margin-top: 56px; padding: 32px 0; text-align: center; color: var(--text-3); font-size: 13px; }
+
+  /* ---------- Back to top ---------- */
+  #toTop {
+    position: fixed; right: 22px; bottom: 22px; width: 46px; height: 46px; border-radius: 14px;
+    background: var(--grad); color: #fff; border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 24px rgba(37, 99, 235, .34);
+    opacity: 0; pointer-events: none; transform: translateY(12px); transition: all .25s ease; z-index: 99;
+  }
+  #toTop.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+  #toTop svg { width: 20px; height: 20px; }
+
+  /* ---------- Reveal ---------- */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .5s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 880px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 28px; }
+    .hl-grid { grid-template-columns: repeat(2, 1fr); }
+    .skills-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .nav .mobile-menu { display: inline-flex; }
+    .nav-links.open {
+      display: flex; position: absolute; top: var(--nav-h); left: 0; right: 0;
+      flex-direction: column; background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 12px 20px; box-shadow: var(--shadow-lg);
+    }
+    .exp-date { margin-left: 0; }
+    .hero-contact { grid-template-columns: 1fr; padding: 18px 20px; gap: 14px; }
+  }
+  @media (max-width: 520px) {
+    .hl-grid { grid-template-columns: 1fr; }
+    section { padding: 44px 0 4px; }
+  }
+
+  /* ---------- Reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+
+  /* ---------- Print ---------- */
+  @media print {
+    :root { --bg: #fff; --surface: #fff; --text: #111; --text-2: #333; --text-3: #555; --border: #ddd; --shadow: none; --shadow-lg: none; }
+    html, body { background: #fff; }
+    #aurora, #aurora-overlay { display: none !important; }
+    .nav, #toTop, .hero-cta .btn-ghost, .nav-actions, .hero-card .copy-btn { display: none !important; }
+    .hero { padding: 12px 0; }
+    .hero::before { display: none; }
+    section { padding: 22px 0; }
+    .container { max-width: 100%; padding: 0; }
+    .hl-card, .exp-item, .proj-card, .skill-card, .edu-card, .cert-list li, .summary-card, .hero-card, .exp-empty { box-shadow: none; break-inside: avoid; }
+    .reveal { opacity: 1; transform: none; }
+    .bar-fill { width: 100% !important; }
+    a { color: inherit; text-decoration: none; }
+    .proj-links a { color: #333; }
+    .tab-panel { display: block !important; }
+    .tabs { display: none; }
+    .badge:hover, .hl-card:hover, .proj-card:hover { transform: none; }
+    .dc-root { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+  <canvas id="aurora" aria-hidden="true"></canvas>
+  <div id="aurora-overlay" aria-hidden="true"></div>
+
+  <nav class="nav" id="nav">
+    <span class="nav-brand" id="navBrand">PORTFOLIO</span>
+    <div class="nav-links" id="navLinks">
+      <a href="#hero">首页</a>
+      <a href="#experience">经历</a>
+      <a href="#projects">项目</a>
+      <a href="#skills">技能</a>
+      <a href="#education">教育</a>
+    </div>
+    <div class="nav-actions">
+      <button class="pdf-btn" id="printBtn" title="导出 PDF" aria-label="导出 PDF">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        导出 PDF
+      </button>
+      <button class="icon-btn mobile-menu" id="menuBtn" aria-label="菜单" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="container hero-inner">
+      <div class="hero-tags">
+        <span class="tag-pill dark"><span class="dot"></span>IDENTITY: FRESHMAN_ECON</span>
+        <span class="tag-pill light">INTEREST: FINANCE_×_AI</span>
+      </div>
+      <div class="hero-version">PORTFOLIO // VERSION _ 1.0</div>
+      <div class="hero-title-row">
+        <h1 class="hero-name"><span id="heroName">霍建宏</span><span class="dot"></span></h1>
+        <div class="hero-avatar">
+          <img id="heroAvatarImg" src="" alt="头像" fetchpriority="high" decoding="async" onerror="this.style.display='none'" />
+        </div>
+      </div>
+      <div class="hero-motto" id="heroMotto">知行合一，不昧因果</div>
+      <p class="hero-desc" id="heroDesc"></p>
+      <div class="hero-contact" id="heroContact">
+        <div class="hc-item"><div class="hc-label">手机号</div><div class="hc-value" id="hcPhone"></div></div>
+        <div class="hc-item"><div class="hc-label">微信号</div><div class="hc-value" id="hcWechat"></div></div>
+        <div class="hc-item"><div class="hc-label">邮箱</div><div class="hc-value" id="hcEmail"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">Experience</span>
+        <h2 class="section-title">经历</h2>
+        <p class="section-desc">组织与执行、AI 实践，逐步沉淀的成长轨迹。</p>
+      </div>
+      <div class="reveal">
+        <div class="tabs" id="expTabs" role="tablist" aria-label="经历分类"></div>
+        <div id="expPanels"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">Projects</span>
+        <h2 class="section-title">项目经历</h2>
+        <p class="section-desc">把兴趣变成作品，把学习变成可复用的能力。</p>
+      </div>
+      <div class="reveal">
+        <div class="tabs" id="projTabs" role="tablist" aria-label="项目分类"></div>
+        <div class="proj-grid" id="projPanels"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">Skills</span>
+        <h2 class="section-title">技能矩阵</h2>
+        <p class="section-desc">金融 × 数据 × AI 的交叉能力组合。</p>
+      </div>
+      <div class="skills-grid" id="skillsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Interests & Life -->
+  <section id="interests">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">Interests</span>
+        <h2 class="section-title with-bar">兴趣与生活</h2>
+        <p class="section-desc">热爱运动、阅读与思辨，在生活里持续探索。</p>
+      </div>
+      <div class="interests-card reveal" id="interestsCard"></div>
+      <div class="reveal" style="margin-top:26px">
+        <div id="depthCarousel" class="dc-root"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education & Certs -->
+  <section id="education">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">Education</span>
+        <h2 class="section-title">教育与证书</h2>
+      </div>
+      <div id="eduWrap" class="reveal" style="display:grid;gap:18px"></div>
+    </div>
+  </section>
+
+  <!-- Summary -->
+  <section id="summary">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">About</span>
+        <h2 class="section-title">自我评价</h2>
+      </div>
+      <div class="summary-card reveal" id="summaryCard"></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> 霍建宏 · 简历个人主页 ｜ 最后更新：2026-08-28</p>
+      <p style="margin-top:6px">知行合一，不昧因果</p>
+    </div>
+  </footer>
+
+  <button id="toTop" aria-label="返回顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+<script>
+  /* ================= 简历数据 ================= */
+  const resume = {
+    name: "霍建宏",
+    motto: "知行合一，不昧因果",
+    hero: '广东科技学院<b>经济与金融专业大一新生</b>，是一个对 <b>金融投资与 AI 应用</b>的狂热者，忠实的学习者。正在用数据理解商业，用工具放大效率。',
+    avatar: "avatar.webp", // 可填头像图片 URL，留空则不显示
+    contact: {
+      phone: "13247691103",
+      wechat: "wxid_8akdln90vubz22",
+      emailLocal: "3680219686",
+      emailDomain: "qq.com"
+    },
+    experiences: [
+      {
+        tab: "校园经历",
+        items: [
+          {
+            title: "学生志愿活动组织与执行",
+            sub: "组织成员",
+            date: "高中时期",
+            tags: ["活动策划", "现场统筹", "团队协调"],
+            points: [
+              "参与并<b>牵头组织 4 场</b>校园志愿活动，覆盖活动策划、人员协调、物料筹备与现场执行全流程。",
+              "负责活动现场统筹与志愿者分工，<b>单场稳定协调 10+ 名成员</b>，保障活动按计划零延误落地。",
+              "建立标准化的活动执行清单，<b>将前期筹备效率提升约 30%</b>，并沉淀可复用的组织流程模板。",
+              "通过复盘机制持续优化后续场次流程，参与成员满意度与活动完成度均有显著提升。"
+            ]
+          }
+        ]
+      }
+    ],
+    projects: [
+      {
+        name: "AI 应用个人实践项目",
+        role: "独立完成",
+        date: "2025 – 至今",
+        icon: "ai",
+        stack: ["大模型应用", "提示词工程", "工作流自动化"],
+        result: "个人处理效率提升约 40%",
+        points: [
+          "搭建基于大模型的个人效率工作流，将<b>日常信息检索、文本整理与学习笔记流程自动化</b>，个人处理效率提升约 40%。",
+          "探索 AI 在金融场景的基础应用（财务数据摘要、研报要点提炼），沉淀形成可复用的提示词模板库。",
+          "【待补：具体项目链接、技术栈与可量化成果，建议补充 1–2 个作品级项目】"
+        ],
+        links: []
+      },
+      {
+        name: "金融数据分析练习项目",
+        role: "独立完成",
+        date: "【待补】",
+        icon: "chart",
+        stack: ["Python", "pandas", "财务分析"],
+        result: "产出结构化分析报告",
+        points: [
+          "基于公开财务数据完成对【待补：行业/公司】的基本面初步分析，产出结构化分析报告。",
+          "【待补：建议补充具体数据来源、分析结论与可视化成果】"
+        ],
+        links: []
+      }
+    ],
+    skills: [
+      {
+        title: "金融分析",
+        type: "bars",
+        items: [
+          { name: "财务数据基础分析", level: 75 },
+          { name: "基本面分析框架", level: 70 },
+          { name: "报表解读与关键比率", level: 70 }
+        ]
+      },
+      {
+        title: "编程与数据",
+        type: "bars",
+        items: [
+          { name: "Python 基础脚本", level: 70 },
+          { name: "pandas / NumPy 数据处理", level: 60 },
+          { name: "数据可视化", level: 55 }
+        ]
+      },
+      {
+        title: "AI 应用",
+        type: "bars",
+        items: [
+          { name: "大模型应用", level: 80 },
+          { name: "提示词工程", level: 80 },
+          { name: "AI 场景落地", level: 65 }
+        ]
+      },
+      {
+        title: "办公工具",
+        type: "badges",
+        items: [
+          { name: "Excel 数据透视表" },
+          { name: "Excel 函数建模" },
+          { name: "Word" },
+          { name: "PPT" }
+        ]
+      }
+    ],
+    education: {
+      school: "广东科技学院",
+      major: "经济与金融专业 · 本科",
+      date: "2025.09 – 2029.06（预计）",
+      courses: ["微观经济学", "宏观经济学", "金融学原理", "会计学基础", "货币银行学", "统计学", "Python 数据分析"],
+      note: "成绩排名：专业前【待补】（GPA：【待补】/4.0）｜ 聚焦金融与 AI 交叉领域，系统自学金融数据分析与人工智能基础应用。"
+    },
+    certificates: [
+      { name: "阿里巴巴达摩院「人工智能训练师」初级证书", date: "2026-08-27" }
+    ],
+    interests: ['摄影', 'AI 探索', '天道', '哲学', '历史', '篮球', '跑步', '宠物', '金融'],
+    interestsCarousel: [
+      { image: 'p1.webp', alt: '《滚雪球》— 巴菲特和他的财富人生' },
+      { image: 'p2.webp', alt: '《穷查理宝典》— 查理·芒格智慧箴言录' },
+      { image: 'p3.webp', alt: 'WorkBuddy' },
+      { image: 'p4.webp', alt: '日落' },
+      { image: 'p5.webp', alt: '西部世界' },
+      { image: 'p6.webp', alt: '无房·山舍' }
+    ],
+    summary: [
+      "座右铭「知行合一，不昧因果」：坚持理论结合实践，以长期主义驱动持续学习与迭代。",
+      "对金融投资与 AI 应用抱有高度热情，具备<b>快速学习能力</b>与<b>跨领域知识迁移能力</b>。",
+      "热爱运动（跑步、篮球、排球、骑行）与思辨（哲学、辩论），具备良好的抗压能力与团队协作意识。"
+    ]
+  };
+
+  /* ================= 工具函数 ================= */
+  const $ = (sel, el) => (el || document).querySelector(sel);
+  const $$ = (sel, el) => Array.from((el || document).querySelectorAll(sel));
+  const emailFull = () => resume.contact.emailLocal + "@" + resume.contact.emailDomain;
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  const ICONS = {
+    phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+    mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>',
+    github: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.2.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>',
+    linkedin: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.55V9h3.57v11.45z"/></svg>',
+    ai: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a4 4 0 0 0-4 4v2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-3V7a4 4 0 0 0-4-4z"/><circle cx="12" cy="13" r="2"/><path d="M6 12h1M17 12h1"/></svg>',
+    chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="8"/><rect x="12" y="5" width="3" height="13"/><rect x="17" y="8" width="3" height="10"/></svg>',
+    cert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg>',
+    link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>'
+  };
+
+  /* ================= Hero 渲染 ================= */
+  function renderHero() {
+    $("#heroName").textContent = resume.name;
+    $("#heroDesc").innerHTML = resume.hero;
+    $("#heroMotto").textContent = resume.motto;
+    $("#hcPhone").textContent = resume.contact.phone || "【待补】";
+    $("#hcWechat").textContent = resume.contact.wechat || "【待补】";
+    $("#hcEmail").textContent = (resume.contact.emailLocal && resume.contact.emailDomain) ? emailFull() : "【待补】";
+    if (resume.avatar) {
+      const img = $("#heroAvatarImg");
+      img.src = resume.avatar;
+      img.style.display = "block";
+    }
+  }
+
+  /* ================= Toast ================= */
+  function toast(msg) {
+    let t = $("#toast");
+    if (!t) {
+      t = document.createElement("div");
+      t.id = "toast";
+      t.style.cssText = "position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 20px;border-radius:10px;font-size:14px;font-weight:600;box-shadow:var(--shadow-lg);z-index:999;opacity:0;transition:opacity .25s ease";
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.style.opacity = "1";
+    clearTimeout(t._h);
+    t._h = setTimeout(() => { t.style.opacity = "0"; }, 1800);
+  }
+
+  /* ================= Tabs 通用 ================= */
+  function buildTabs(tabsEl, panelsEl, groups, renderPanel, panelClass) {
+    tabsEl.innerHTML = "";
+    groups.forEach((g, i) => {
+      const btn = document.createElement("button");
+      btn.className = "tab";
+      btn.setAttribute("role", "tab");
+      btn.id = tabsEl.id + "-tab-" + i;
+      btn.setAttribute("aria-controls", tabsEl.id + "-panel-" + i);
+      btn.setAttribute("aria-selected", i === 0 ? "true" : "false");
+      btn.tabIndex = i === 0 ? 0 : -1;
+      btn.textContent = g.tab;
+      btn.addEventListener("click", () => activateTab(tabsEl, panelsEl, i, groups, renderPanel, panelClass));
+      btn.addEventListener("keydown", (e) => {
+        const dir = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (dir === 0) return;
+        e.preventDefault();
+        const next = (i + dir + groups.length) % groups.length;
+        activateTab(tabsEl, panelsEl, next, groups, renderPanel, panelClass);
+        const tabs = $$(".tab", tabsEl);
+        tabs[next].focus();
+      });
+      tabsEl.appendChild(btn);
+    });
+    panelsEl.innerHTML = "";
+    groups.forEach((g, i) => {
+      const p = document.createElement("div");
+      p.className = panelClass || "tab-panel";
+      p.id = tabsEl.id + "-panel-" + i;
+      p.setAttribute("role", "tabpanel");
+      p.setAttribute("aria-labelledby", tabsEl.id + "-tab-" + i);
+      p.setAttribute("aria-hidden", i === 0 ? "false" : "true");
+      p.innerHTML = renderPanel(g, i);
+      panelsEl.appendChild(p);
+    });
+  }
+  function activateTab(tabsEl, panelsEl, idx, groups, renderPanel, panelClass) {
+    const tabs = $$(".tab", tabsEl);
+    const panels = $$(tabsEl.id + "-panel-", panelsEl);
+    tabs.forEach((t, i) => {
+      const sel = i === idx;
+      t.setAttribute("aria-selected", sel ? "true" : "false");
+      t.tabIndex = sel ? 0 : -1;
+    });
+    panelsEl.querySelectorAll('[role="tabpanel"]').forEach((p, i) => {
+      p.setAttribute("aria-hidden", i === idx ? "false" : "true");
+    });
+  }
+
+  function renderExpPanel(g) {
+    if (!g.items.length) {
+      return `<div class="exp-empty">暂无${esc(g.tab)}记录 —— 期待一个施展的机会 ✦</div>`;
+    }
+    return g.items.map(item => `
+      <article class="exp-item">
+        <div class="exp-head">
+          <span class="exp-title">${esc(item.title)}</span>
+          <span class="exp-sub">${esc(item.sub)}</span>
+          <span class="exp-date">${esc(item.date)}</span>
+        </div>
+        <div class="exp-tags">${item.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>
+        <ul class="exp-list">${item.points.map(p => `<li>${p}</li>`).join("")}</ul>
+      </article>
+    `).join("");
+  }
+
+  function renderProjPanel(g, idx) {
+    if (!g.items) return "";
+    return g.items.map(p => `
+      <article class="proj-card">
+        <div class="proj-top">
+          <div class="proj-icon">${ICONS[p.icon] || ICONS.link}</div>
+          <div>
+            <div class="proj-name">${esc(p.name)}</div>
+            <div class="proj-role">${esc(p.role)}</div>
+          </div>
+          <span class="proj-date">${esc(p.date)}</span>
+        </div>
+        <div class="proj-stack">${p.stack.map(s => `<span>${esc(s)}</span>`).join("")}</div>
+        <ul class="exp-list" style="margin-top:14px">${p.points.map(pt => `<li>${pt}</li>`).join("")}</ul>
+        ${p.result ? `<div class="proj-result">✦ ${esc(p.result)}</div>` : ""}
+        ${p.links && p.links.length ? `<div class="proj-links">${p.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${ICONS.link} ${esc(l.text)}</a>`).join("")}</div>` : ""}
+      </article>
+    `).join("");
+  }
+
+  /* ================= 技能 ================= */
+  function renderSkills() {
+    $("#skillsGrid").innerHTML = resume.skills.map(s => {
+      let body;
+      if (s.type === "badges") {
+        body = `<div class="skill-badge-row">${s.items.map(it => `<span class="badge">${esc(it.name)}</span>`).join("")}</div>`;
+      } else {
+        body = s.items.map(it => `
+          <div class="skill-row">
+            <div class="name"><span>${esc(it.name)}</span><em>${it.level}%</em></div>
+            <div class="bar"><div class="bar-fill" data-level="${it.level}"></div></div>
+          </div>`).join("");
+      }
+      return `<div class="skill-card"><h3><span class="dot"></span>${esc(s.title)}</h3>${body}</div>`;
+    }).join("");
+  }
+
+  /* ================= 教育与证书 ================= */
+  function renderEducation() {
+    const e = resume.education;
+    const edu = `
+      <div class="edu-card">
+        <div class="line">
+          <span class="edu-school">${esc(e.school)}</span>
+          <span class="edu-major">${esc(e.major)}</span>
+          <span class="edu-date">${esc(e.date)}</span>
+        </div>
+        <ul class="edu-courses">${e.courses.map(c => `<li>${esc(c)}</li>`).join("")}</ul>
+        <p style="margin-top:14px;font-size:13.5px;color:var(--text-2)">${esc(e.note)}</p>
+      </div>`;
+    const certs = resume.certificates.length
+      ? `<ul class="cert-list">${resume.certificates.map(c => `
+          <li class="cert-trigger">
+            <span class="cert-ico">${ICONS.cert}</span>
+            <div><div class="c-name">${esc(c.name)}</div><div class="c-date">获得时间：${esc(c.date)}</div></div>
+          </li>`).join("")}</ul>
+        <img class="cert-display" src="cert.webp" alt="人工智能训练师证书" loading="lazy" decoding="async" />`
+      : "";
+    $("#eduWrap").innerHTML = edu + certs;
+    bindCertTriggers();
+  }
+
+  /* ================= 证书交互 ================= */
+  function bindCertTriggers() {
+    $$('.cert-list li.cert-trigger').forEach(li => {
+      li.addEventListener('pointerenter', () => {
+        li.classList.remove('sweep');
+        // 强制重排以重启动画
+        void li.offsetWidth;
+        li.classList.add('sweep');
+      });
+      li.addEventListener('animationend', (ev) => {
+        if (ev.animationName === 'certSweep') li.classList.remove('sweep');
+      });
+    });
+  }
+
+  /* ================= 兴趣与生活 ================= */
+  function renderInterests() {
+    const list = resume.interests || [];
+    if (!list.length) return;
+    $("#interestsCard").innerHTML = list.map(t => `<span class="interest-tag">${esc(t)}</span>`).join("");
+  }
+
+  /* ================= 3D Depth Carousel (原生 JS，无依赖) ================= */
+  function createDepthCarousel(root, opts) {
+    opts = opts || {};
+    const cfg = {
+      items: (opts.items || []).map(it => typeof it === 'string' ? { image: it, alt: '' } : it),
+      cardWidth: opts.cardWidth || 280,
+      cardHeight: opts.cardHeight || 360,
+      radius: opts.radius != null ? opts.radius : 18,
+      tint: opts.tint || '#05060a',
+      depth: opts.depth != null ? opts.depth : 220,
+      spread: opts.spread != null ? opts.spread : 90,
+      tilt: opts.tilt != null ? opts.tilt : 22,
+      tiltDirection: opts.tiltDirection || 'right',
+      perspective: opts.perspective != null ? opts.perspective : 1400,
+      visibleCards: opts.visibleCards != null ? opts.visibleCards : 4,
+      falloff: opts.falloff != null ? opts.falloff : 0.2,
+      blur: opts.blur != null ? opts.blur : 6,
+      duration: opts.duration != null ? opts.duration : 700,
+      ease: opts.ease || 'power3.out',
+      autoplay: !!opts.autoplay,
+      loop: opts.loop !== false,
+      showControls: opts.showControls !== false,
+      showIndicators: opts.showIndicators !== false,
+      autoplayDelay: opts.autoplayDelay || 3200
+    };
+    const n = cfg.items.length;
+    if (!root || !n) return null;
+
+    const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
+    const easeMap = {
+      'power3.out': p => 1 - Math.pow(1 - p, 3),
+      'power2.out': p => 1 - Math.pow(1 - p, 2),
+      'power1.out': p => p
+    };
+    const easeFn = easeMap[cfg.ease] || easeMap['power3.out'];
+    const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 构建 DOM
+    root.innerHTML =
+      '<div class="dc-stage">' +
+      cfg.items.map((it, i) =>
+        `<div class="dc-card" data-i="${i}" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${n}">` +
+          `<img src="${esc(it.image)}" alt="${esc(it.alt || '')}" draggable="false" loading="lazy" decoding="async" />` +
+          `<span class="dc-tint"></span>` +
+        `</div>`
+      ).join('') +
+      '</div>' +
+      (cfg.showControls && n > 1 ?
+        '<button class="dc-nav dc-prev" type="button" aria-label="Previous slide">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+        '</button>' +
+        '<button class="dc-nav dc-next" type="button" aria-label="Next slide">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+        '</button>'
+        : '') +
+      (cfg.showIndicators && n > 1 ?
+        '<div class="dc-indicators" role="tablist" aria-label="Slides">' +
+          cfg.items.map((_, i) => `<button class="dc-dot" data-i="${i}" type="button" role="tab" aria-label="Go to slide ${i + 1}"></button>`).join('') +
+        '</div>'
+        : '');
+
+    root.style.perspective = cfg.perspective + 'px';
+    root.setAttribute('tabindex', '0');
+    root.setAttribute('role', 'group');
+    root.setAttribute('aria-roledescription', 'carousel');
+    root.setAttribute('aria-label', 'Depth carousel');
+
+    const stage = root.querySelector('.dc-stage');
+    const cardEls = Array.from(root.querySelectorAll('.dc-card'));
+    const tintEls = Array.from(root.querySelectorAll('.dc-tint'));
+    const prevBtn = root.querySelector('.dc-prev');
+    const nextBtn = root.querySelector('.dc-next');
+    const dotEls = Array.from(root.querySelectorAll('.dc-dot'));
+
+    cardEls.forEach(el => {
+      el.style.width = cfg.cardWidth + 'px';
+      el.style.height = cfg.cardHeight + 'px';
+      el.style.borderRadius = cfg.radius + 'px';
+    });
+    tintEls.forEach(el => { el.style.background = cfg.tint; });
+
+    let pos = 0;
+    let focus = 0;
+    let scale = 1;
+    let tweenState = null;
+    let wheelTimer = null;
+    let autoTimer = null;
+    let drag = null;
+
+    function layout(p) {
+      const dir = cfg.tiltDirection === 'left' ? -1 : 1;
+      for (let i = 0; i < n; i++) {
+        const el = cardEls[i];
+        if (!el) continue;
+        let d = i - p;
+        if (cfg.loop && n > 1) {
+          d = ((d % n) + n) % n;
+          if (d > n / 2) d -= n;
+        }
+        const back = Math.max(0, d);
+        const az = Math.abs(d);
+        const shown = az <= cfg.visibleCards + 0.5;
+
+        const tz = -cfg.depth * d;
+        const tx = dir * cfg.spread * d;
+        const ry = dir * cfg.tilt * clamp(d, 0, 1);
+
+        let opacity = d < 0 ? Math.max(0, 1 + d) : 1;
+        if (!shown) opacity = 0;
+
+        const brightness = Math.max(0.15, 1 - back * cfg.falloff);
+        const blurPx = cfg.blur > 0 ? Math.min(cfg.blur, (back / Math.max(1, cfg.visibleCards)) * cfg.blur) : 0;
+        const zi = Math.round(2000 - d * 20);
+
+        el.style.transform = `translate(-50%, -50%) scale(${scale}) translateX(${tx.toFixed(2)}px) translateZ(${tz.toFixed(2)}px) rotateY(${ry.toFixed(3)}deg)`;
+        el.style.opacity = opacity.toFixed(3);
+        el.style.filter = `brightness(${brightness.toFixed(3)}) blur(${blurPx.toFixed(2)}px)`;
+        el.style.zIndex = String(zi);
+        el.style.pointerEvents = shown && opacity > 0.05 ? 'auto' : 'none';
+
+        const ov = tintEls[i];
+        if (ov) ov.style.opacity = clamp(back * cfg.falloff * 1.25, 0, 0.86).toFixed(3);
+      }
+    }
+
+    function setActiveDot(idx) {
+      dotEls.forEach((d, i) => {
+        const on = i === idx;
+        d.classList.toggle('active', on);
+        d.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+    }
+
+    function tweenTo(target, animate) {
+      if (tweenState) { cancelAnimationFrame(tweenState.raf); tweenState = null; }
+      const from = pos;
+      const to = target;
+      const dur = animate && !reduced ? cfg.duration : 0;
+      if (dur === 0) {
+        pos = to;
+        layout(pos);
+        const idx = ((Math.round(pos) % n) + n) % n;
+        focus = idx;
+        setActiveDot(idx);
+        return;
+      }
+      const start = performance.now();
+      const step = (now) => {
+        const p = clamp((now - start) / dur, 0, 1);
+        const ep = easeFn(p);
+        pos = from + (to - from) * ep;
+        layout(pos);
+        if (p < 1) {
+          tweenState.raf = requestAnimationFrame(step);
+        } else {
+          pos = ((pos % n) + n) % n;
+          layout(pos);
+          const idx = Math.round(pos);
+          focus = ((idx % n) + n) % n;
+          setActiveDot(focus);
+          tweenState = null;
+        }
+      };
+      tweenState = { raf: requestAnimationFrame(step) };
+    }
+
+    function setFocus(raw, animate) {
+      if (!n) return;
+      let idx = cfg.loop ? ((raw % n) + n) % n : clamp(raw, 0, n - 1);
+      let delta = idx - pos;
+      if (cfg.loop && n > 1) {
+        delta = ((delta % n) + n) % n;
+        if (delta > n / 2) delta -= n;
+      }
+      tweenTo(pos + delta, animate);
+      if (idx !== focus) {
+        focus = idx;
+        setActiveDot(idx);
+      }
+    }
+
+    const navigateBy = (step) => setFocus(focus + step, true);
+
+    // 响应式缩放
+    let ro;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(entries => {
+        const w = entries[0].contentRect.width;
+        const needed = cfg.cardWidth + Math.abs(cfg.spread) * 2 + 120;
+        scale = clamp(w / needed, 0.4, 1);
+        layout(pos);
+      });
+      ro.observe(root);
+    }
+
+    // 滚轮
+    const onWheel = (e) => {
+      if (n < 2) return;
+      e.preventDefault();
+      if (tweenState) { cancelAnimationFrame(tweenState.raf); tweenState = null; }
+      const raw = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      const delta = e.deltaMode === 1 ? raw * 24 : raw;
+      const step = clamp(delta / (cfg.cardWidth * 0.9), -0.6, 0.6);
+      pos += step;
+      layout(pos);
+      if (wheelTimer) clearTimeout(wheelTimer);
+      wheelTimer = setTimeout(() => setFocus(Math.round(pos), true), 130);
+    };
+    root.addEventListener('wheel', onWheel, { passive: false });
+
+    // 拖拽
+    const onPointerDown = (e) => {
+      if (n < 2) return;
+      if (tweenState) { cancelAnimationFrame(tweenState.raf); tweenState = null; }
+      drag = { x: e.clientX, startPos: pos, lastX: e.clientX, lastT: performance.now(), v: 0, moved: false, id: e.pointerId };
+    };
+    const onPointerMove = (e) => {
+      if (!drag) return;
+      const stepPx = Math.max(cfg.cardWidth * 0.55 * scale, 40);
+      const dx = e.clientX - drag.x;
+      if (!drag.moved && Math.abs(dx) > 4) {
+        drag.moved = true;
+        try { root.setPointerCapture(drag.id); } catch (_) {}
+      }
+      if (!drag.moved) return;
+      const now = performance.now();
+      const dt = Math.max(now - drag.lastT, 1);
+      drag.v = (e.clientX - drag.lastX) / dt;
+      drag.lastX = e.clientX;
+      drag.lastT = now;
+      pos = drag.startPos - dx / stepPx;
+      layout(pos);
+    };
+    const onPointerEnd = () => {
+      if (!drag) return;
+      const d = drag;
+      drag = null;
+      if (!d.moved) return;
+      const stepPx = Math.max(cfg.cardWidth * 0.55 * scale, 40);
+      const projected = pos - (d.v * 180) / stepPx;
+      setFocus(Math.round(projected), true);
+    };
+    root.addEventListener('pointerdown', onPointerDown);
+    root.addEventListener('pointermove', onPointerMove);
+    root.addEventListener('pointerup', onPointerEnd);
+    root.addEventListener('pointercancel', onPointerEnd);
+
+    // 键盘
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); navigateBy(-1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); navigateBy(1); }
+    });
+
+    // 控制按钮 + 指示器
+    if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); navigateBy(-1); });
+    if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); navigateBy(1); });
+    dotEls.forEach((d, i) => d.addEventListener('click', (e) => { e.stopPropagation(); setFocus(i, true); }));
+    cardEls.forEach((el, i) => el.addEventListener('click', () => { if (!drag || !drag.moved) setFocus(i, true); }));
+
+    // 自动播放（hover 暂停）
+    if (cfg.autoplay && n > 1 && !reduced) {
+      let hovered = false;
+      root.addEventListener('mouseenter', () => { hovered = true; });
+      root.addEventListener('mouseleave', () => { hovered = false; });
+      autoTimer = setInterval(() => { if (!hovered) navigateBy(1); }, Math.max(cfg.autoplayDelay, 600));
+    }
+
+    // 初始化
+    setActiveDot(0);
+    layout(0);
+
+    return {
+      destroy() {
+        if (tweenState) cancelAnimationFrame(tweenState.raf);
+        if (wheelTimer) clearTimeout(wheelTimer);
+        if (autoTimer) clearInterval(autoTimer);
+        if (ro) ro.disconnect();
+      }
+    };
+  }
+
+  /* ================= 自我评价 ================= */
+  function renderSummary() {
+    $("#summaryCard").innerHTML = `<ul>${resume.summary.map(s => `<li>${s}</li>`).join("")}</ul>`;
+  }
+
+  /* ================= 返回顶部 ================= */
+  const toTop = $("#toTop");
+  window.addEventListener("scroll", () => {
+    toTop.classList.toggle("show", window.scrollY > 500);
+  }, { passive: true });
+  toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+  /* ================= 移动菜单 ================= */
+  $("#menuBtn").addEventListener("click", () => {
+    const links = $("#navLinks");
+    const open = links.classList.toggle("open");
+    $("#menuBtn").setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  $$("#navLinks a").forEach(a => a.addEventListener("click", () => $("#navLinks").classList.remove("open")));
+
+  /* ================= 打印 ================= */
+  $("#printBtn").addEventListener("click", () => window.print());
+
+  /* ================= 入场动效 ================= */
+  function initReveal() {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { threshold: 0.12 });
+    $$(".reveal").forEach(el => io.observe(el));
+  }
+  function animateBars() {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          const el = en.target;
+          el.style.width = el.dataset.level + "%";
+          io.unobserve(el);
+        }
+      });
+    }, { threshold: 0.3 });
+    $$(".bar-fill").forEach(el => io.observe(el));
+  }
+
+  /* ================= 极光背景（原生 WebGL2，无外部依赖） ================= */
+  const AURORA_VERT = `#version 300 es
+in vec2 position;
+void main() {
+  gl_Position = vec4(position, 0.0, 1.0);
+}
+`;
+
+  const AURORA_FRAG = `#version 300 es
+precision highp float;
+
+uniform float uTime;
+uniform float uAmplitude;
+uniform vec3 uColorStops[3];
+uniform vec2 uResolution;
+uniform float uBlend;
+uniform float uLightMode;
+
+out vec4 fragColor;
+
+vec3 permute(vec3 x) { return mod(((x * 34.0) + 1.0) * x, 289.0); }
+float snoise(vec2 v){
+  const vec4 C = vec4(0.211324865405187, 0.366025403784439, -0.577350269189626, 0.024390243902439);
+  vec2 i  = floor(v + dot(v, C.yy));
+  vec2 x0 = v - i + dot(i, C.xx);
+  vec2 i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+  vec4 x12 = x0.xyxy + C.xxzz;
+  x12.xy -= i1;
+  i = mod(i, 289.0);
+  vec3 p = permute(permute(i.y + vec3(0.0, i1.y, 1.0)) + i.x + vec3(0.0, i1.x, 1.0));
+  vec3 m = max(0.5 - vec3(dot(x0, x0), dot(x12.xy, x12.xy), dot(x12.zw, x12.zw)), 0.0);
+  m = m * m; m = m * m;
+  vec3 x = 2.0 * fract(p * C.www) - 1.0;
+  vec3 h = abs(x) - 0.5;
+  vec3 ox = floor(x + 0.5);
+  vec3 a0 = x - ox;
+  m *= 1.79284291400159 - 0.85373472095314 * (a0*a0 + h*h);
+  vec3 g;
+  g.x  = a0.x  * x0.x  + h.x  * x0.y;
+  g.yz = a0.yz * x12.xz + h.yz * x12.yw;
+  return 130.0 * dot(m, g);
+}
+struct ColorStop { vec3 color; float position; };
+#define COLOR_RAMP(colors, factor, finalColor) { int index = 0; for (int i = 0; i < 2; i++) { ColorStop currentColor = colors[i]; bool isInBetween = currentColor.position <= factor; index = int(mix(float(index), float(i), float(isInBetween))); } ColorStop currentColor = colors[index]; ColorStop nextColor = colors[index + 1]; float range = nextColor.position - currentColor.position; float lerpFactor = (factor - currentColor.position) / range; finalColor = mix(currentColor.color, nextColor.color, lerpFactor); }
+void main() {
+  vec2 uv = gl_FragCoord.xy / uResolution;
+  ColorStop colors[3];
+  colors[0] = ColorStop(uColorStops[0], 0.0);
+  colors[1] = ColorStop(uColorStops[1], 0.5);
+  colors[2] = ColorStop(uColorStops[2], 1.0);
+  vec3 rampColor;
+  COLOR_RAMP(colors, uv.x, rampColor);
+  float height = snoise(vec2(uv.x * 2.0 + uTime * 0.1, uTime * 0.25)) * 0.5 * uAmplitude;
+  height = exp(height);
+  height = (uv.y * 2.0 - height + 0.2);
+  float intensity = 0.6 * height;
+  float midPoint = 0.20;
+  float auroraAlpha = smoothstep(midPoint - uBlend * 0.5, midPoint + uBlend * 0.5, intensity);
+  vec3 auroraColor = intensity * rampColor;
+  if (uLightMode > 0.5) {
+    float energy = clamp(max(intensity, 0.0), 0.0, 1.0);
+    float coverage = clamp(auroraAlpha * (0.55 + 0.45 * energy), 0.0, 0.86);
+    vec3 chroma = pow(clamp(rampColor, 0.0, 1.0), vec3(1.2));
+    float chromaPeak = max(chroma.r, max(chroma.g, chroma.b));
+    chroma /= max(chromaPeak, 0.0001);
+    fragColor = vec4(mix(vec3(1.0), chroma, min(coverage * 1.08, 0.94)), 1.0);
+  } else {
+    fragColor = vec4(auroraColor * auroraAlpha, auroraAlpha);
+  }
+}
+`;
+
+  const AURORA_CONFIG = {
+    colorStops: ['#5227FF', '#7cff67', '#5227FF'],
+    amplitude: 1.0,
+    blend: 0.5,
+    speed: 1.0,
+    lightMode: false // true = 白色发光（浅色页面）；false = 彩色极光（深色页面）
+  };
+
+  function createAurora(canvas) {
+    const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: true });
+    if (!gl) return null;
+
+    function compile(type, src) {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+        console.error('[aurora] shader error:', gl.getShaderInfoLog(s));
+        gl.deleteShader(s);
+        return null;
+      }
+      return s;
+    }
+
+    const vs = compile(gl.VERTEX_SHADER, AURORA_VERT);
+    const fs = compile(gl.FRAGMENT_SHADER, AURORA_FRAG);
+    if (!vs || !fs) return null;
+
+    const program = gl.createProgram();
+    gl.attachShader(program, vs);
+    gl.attachShader(program, fs);
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      console.error('[aurora] link error:', gl.getProgramInfoLog(program));
+      return null;
+    }
+    gl.useProgram(program);
+
+    const vao = gl.createVertexArray();
+    gl.bindVertexArray(vao);
+    const vbo = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const posLoc = gl.getAttribLocation(program, 'position');
+    gl.enableVertexAttribArray(posLoc);
+    gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+    gl.bindVertexArray(null);
+
+    const loc = {
+      uTime: gl.getUniformLocation(program, 'uTime'),
+      uAmplitude: gl.getUniformLocation(program, 'uAmplitude'),
+      uColorStops: gl.getUniformLocation(program, 'uColorStops'),
+      uResolution: gl.getUniformLocation(program, 'uResolution'),
+      uBlend: gl.getUniformLocation(program, 'uBlend'),
+      uLightMode: gl.getUniformLocation(program, 'uLightMode')
+    };
+
+    function hexToRgb(hex) {
+      let h = String(hex).replace('#', '');
+      if (h.length === 3) h = h.split('').map(c => c + c).join('');
+      const n = parseInt(h, 16);
+      return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255];
+    }
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(1, Math.floor(window.innerWidth * dpr));
+      const h = Math.max(1, Math.floor(window.innerHeight * dpr));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+        gl.viewport(0, 0, w, h);
+      }
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    let raf = 0;
+    const start = performance.now();
+    function frame(now) {
+      raf = requestAnimationFrame(frame);
+      const t = (now - start) * 0.001; // 秒
+      const light = document.documentElement.getAttribute('data-theme') === 'light';
+      const lightMode = AURORA_CONFIG.lightMode === 'auto' ? light : !!AURORA_CONFIG.lightMode;
+      gl.useProgram(program);
+      gl.bindVertexArray(vao);
+      gl.uniform1f(loc.uTime, t * (AURORA_CONFIG.speed || 1));
+      gl.uniform1f(loc.uAmplitude, AURORA_CONFIG.amplitude ?? 1.0);
+      gl.uniform1f(loc.uBlend, AURORA_CONFIG.blend ?? 0.5);
+      gl.uniform1f(loc.uLightMode, lightMode ? 1 : 0);
+      gl.uniform2f(loc.uResolution, canvas.width, canvas.height);
+      gl.uniform3fv(loc.uColorStops, (AURORA_CONFIG.colorStops || []).flatMap(hexToRgb));
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.bindVertexArray(null);
+    }
+    raf = requestAnimationFrame(frame);
+
+    return {
+      destroy() {
+        cancelAnimationFrame(raf);
+        window.removeEventListener('resize', resize);
+        gl.getExtension('WEBGL_lose_context')?.loseContext();
+      }
+    };
+  }
+
+  function initAurora() {
+    const canvas = $("#aurora");
+    if (!canvas) return;
+    const inst = createAurora(canvas);
+    if (!inst) {
+      // WebGL2 不可用时回退为纯色背景
+      const ov = $("#aurora-overlay");
+      if (ov) ov.style.opacity = "1";
+    }
+  }
+
+  /* ================= Border Glow（原生 JS，鼠标跟随发光边框） ================= */
+  function createBorderGlow(el, opts) {
+    opts = opts || {};
+    const cfg = {
+      edgeSensitivity: opts.edgeSensitivity != null ? opts.edgeSensitivity : 30,
+      glowColor: opts.glowColor || '40 80 80',
+      glowRadius: opts.glowRadius != null ? opts.glowRadius : 40,
+      glowIntensity: opts.glowIntensity != null ? opts.glowIntensity : 1.0,
+      coneSpread: opts.coneSpread != null ? opts.coneSpread : 25,
+      animated: !!opts.animated,
+      colors: opts.colors || ['#c084fc', '#f472b6', '#38bdf8'],
+      fillOpacity: opts.fillOpacity != null ? opts.fillOpacity : 0.5
+    };
+
+    const GRADIENT_POSITIONS = ['80% 55%', '69% 34%', '8% 6%', '41% 38%', '86% 85%', '82% 18%', '51% 4%'];
+    const COLOR_MAP = [0, 1, 2, 0, 1, 2, 1];
+
+    function buildMeshGradients(colors) {
+      const g = [];
+      for (let i = 0; i < 7; i++) {
+        const c = colors[Math.min(COLOR_MAP[i], colors.length - 1)];
+        g.push(`radial-gradient(at ${GRADIENT_POSITIONS[i]}, ${c} 0px, transparent 50%)`);
+      }
+      g.push(`linear-gradient(${colors[0]} 0 100%)`);
+      return g;
+    }
+    function parseHSL(s) {
+      const m = s.match(/([\d.]+)\s*([\d.]+)%?\s*([\d.]+)%?/);
+      if (!m) return { h: 40, s: 80, l: 80 };
+      return { h: parseFloat(m[1]), s: parseFloat(m[2]), l: parseFloat(m[3]) };
+    }
+    function buildBoxShadow(glowColor, intensity) {
+      const { h, s, l } = parseHSL(glowColor);
+      const base = `${h}deg ${s}% ${l}%`;
+      const layers = [
+        [0, 0, 0, 1, 100, 1], [0, 0, 1, 0, 60, 1], [0, 0, 3, 0, 50, 1], [0, 0, 6, 0, 40, 1],
+        [0, 0, 15, 0, 30, 1], [0, 0, 25, 2, 20, 1], [0, 0, 50, 2, 10, 1],
+        [0, 0, 1, 0, 60, 0], [0, 0, 3, 0, 50, 0], [0, 0, 6, 0, 40, 0],
+        [0, 0, 15, 0, 30, 0], [0, 0, 25, 2, 20, 0], [0, 0, 50, 2, 10, 0]
+      ];
+      return layers.map(([x, y, blur, spread, alpha, inset]) => {
+        const a = Math.min(alpha * intensity, 100);
+        return `${inset ? 'inset ' : ''}${x}px ${y}px ${blur}px ${spread}px hsl(${base} / ${a}%)`;
+      }).join(', ');
+    }
+    const easeOutCubic = x => 1 - Math.pow(1 - x, 3);
+    const easeInCubic = x => x * x * x;
+    function animateValue({ start = 0, end = 100, duration = 1000, delay = 0, ease = easeOutCubic, onUpdate, onEnd }) {
+      const t0 = performance.now() + delay;
+      function tick() {
+        const elapsed = performance.now() - t0;
+        const t = Math.min(elapsed / duration, 1);
+        onUpdate(start + (end - start) * ease(t));
+        if (t < 1) requestAnimationFrame(tick);
+        else if (onEnd) onEnd();
+      }
+      setTimeout(() => requestAnimationFrame(tick), delay);
+    }
+
+    const meshGradients = buildMeshGradients(cfg.colors);
+    const borderBg = meshGradients.map(g => `${g} border-box`);
+    const fillBg = meshGradients.map(g => `${g} padding-box`);
+
+    let isHovered = false;
+    let cursorAngle = 45;
+    let edgeProximity = 0;
+    let sweepActive = false;
+
+    el.style.position = 'relative';
+    el.style.isolation = 'isolate';
+
+    // 边框发光层
+    const borderLayer = document.createElement('div');
+    borderLayer.style.cssText = 'position:absolute;inset:0;border-radius:inherit;z-index:-1;border:1px solid transparent;pointer-events:none;';
+    borderLayer.style.background = ['linear-gradient(rgb(255 255 255 / 0%) 0% 100%) border-box', ...borderBg].join(', ');
+
+    // 网格渐变填充层
+    const fillLayer = document.createElement('div');
+    fillLayer.style.cssText = 'position:absolute;inset:0;border-radius:inherit;z-index:-1;border:1px solid transparent;pointer-events:none;';
+    fillLayer.style.background = fillBg.join(', ');
+
+    // 外层光晕
+    const glowLayer = document.createElement('span');
+    glowLayer.style.cssText = 'position:absolute;pointer-events:none;z-index:1;border-radius:inherit;';
+    glowLayer.style.inset = `${-cfg.glowRadius}px`;
+    const glowInner = document.createElement('span');
+    glowInner.style.cssText = 'position:absolute;border-radius:inherit;';
+    glowInner.style.inset = `${cfg.glowRadius}px`;
+    glowInner.style.boxShadow = buildBoxShadow(cfg.glowColor, cfg.glowIntensity);
+    glowLayer.appendChild(glowInner);
+
+    el.appendChild(borderLayer);
+    el.appendChild(fillLayer);
+    el.appendChild(glowLayer);
+
+    function getCenter() {
+      const r = el.getBoundingClientRect();
+      return [r.width / 2, r.height / 2];
+    }
+
+    function update(visible) {
+      const colorSensitivity = cfg.edgeSensitivity + 20;
+      const borderOpacity = visible
+        ? Math.max(0, (edgeProximity * 100 - colorSensitivity) / (100 - colorSensitivity))
+        : 0;
+      const glowOpacity = visible
+        ? Math.max(0, (edgeProximity * 100 - cfg.edgeSensitivity) / (100 - cfg.edgeSensitivity))
+        : 0;
+      const angleDeg = `${cursorAngle.toFixed(3)}deg`;
+      const coneMask = `conic-gradient(from ${angleDeg} at center, black ${cfg.coneSpread}%, transparent ${cfg.coneSpread + 15}%, transparent ${100 - cfg.coneSpread - 15}%, black ${100 - cfg.coneSpread}%)`;
+      const trans = visible ? 'opacity 0.25s ease-out' : 'opacity 0.75s ease-in-out';
+
+      borderLayer.style.opacity = borderOpacity;
+      borderLayer.style.maskImage = coneMask;
+      borderLayer.style.webkitMaskImage = coneMask;
+      borderLayer.style.transition = trans;
+
+      fillLayer.style.opacity = borderOpacity * cfg.fillOpacity;
+      fillLayer.style.maskImage = [
+        'linear-gradient(to bottom, black, black)',
+        'radial-gradient(ellipse at 50% 50%, black 40%, transparent 65%)',
+        'radial-gradient(ellipse at 66% 66%, black 5%, transparent 40%)',
+        'radial-gradient(ellipse at 33% 33%, black 5%, transparent 40%)',
+        'radial-gradient(ellipse at 66% 33%, black 5%, transparent 40%)',
+        'radial-gradient(ellipse at 33% 66%, black 5%, transparent 40%)',
+        `conic-gradient(from ${angleDeg} at center, transparent 5%, black 15%, black 85%, transparent 95%)`
+      ].join(', ');
+      fillLayer.style.webkitMaskImage = fillLayer.style.maskImage;
+      fillLayer.style.maskComposite = 'subtract, add, add, add, add, add';
+      fillLayer.style.webkitMaskComposite = 'source-out, source-over, source-over, source-over, source-over, source-over';
+      fillLayer.style.mixBlendMode = 'soft-light';
+      fillLayer.style.transition = trans;
+
+      glowLayer.style.opacity = glowOpacity;
+      glowLayer.style.maskImage = `conic-gradient(from ${angleDeg} at center, black 2.5%, transparent 10%, transparent 90%, black 97.5%)`;
+      glowLayer.style.webkitMaskImage = glowLayer.style.maskImage;
+      glowLayer.style.mixBlendMode = 'plus-lighter';
+      glowLayer.style.transition = trans;
+    }
+
+    function onMove(e) {
+      const rect = el.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const [cx, cy] = getCenter();
+      const dx = x - cx, dy = y - cy;
+      let kx = Infinity, ky = Infinity;
+      if (dx !== 0) kx = cx / Math.abs(dx);
+      if (dy !== 0) ky = cy / Math.abs(dy);
+      edgeProximity = Math.min(Math.max(1 / Math.min(kx, ky), 0), 1);
+      const radians = Math.atan2(dy, dx);
+      let deg = radians * (180 / Math.PI) + 90;
+      if (deg < 0) deg += 360;
+      cursorAngle = deg;
+      update(true);
+    }
+    function onEnter() { isHovered = true; update(true); }
+    function onLeave() { isHovered = false; update(false); }
+
+    el.addEventListener('pointermove', onMove);
+    el.addEventListener('pointerenter', onEnter);
+    el.addEventListener('pointerleave', onLeave);
+
+    // 可选：自动扫光动画
+    if (cfg.animated) {
+      const angleStart = 110, angleEnd = 465;
+      sweepActive = true;
+      cursorAngle = angleStart;
+      animateValue({ duration: 500, onUpdate: v => { edgeProximity = v / 100; update(true); } });
+      animateValue({ ease: easeInCubic, duration: 1500, end: 50, onUpdate: v => { cursorAngle = (angleEnd - angleStart) * (v / 100) + angleStart; update(true); } });
+      animateValue({ ease: easeOutCubic, delay: 1500, duration: 2250, start: 50, end: 100, onUpdate: v => { cursorAngle = (angleEnd - angleStart) * (v / 100) + angleStart; update(true); } });
+      animateValue({ ease: easeInCubic, delay: 2500, duration: 1500, start: 100, end: 0, onUpdate: v => { edgeProximity = v / 100; update(true); }, onEnd: () => { sweepActive = false; update(false); } });
+    }
+
+    update(false);
+
+    return {
+      destroy() {
+        el.removeEventListener('pointermove', onMove);
+        el.removeEventListener('pointerenter', onEnter);
+        el.removeEventListener('pointerleave', onLeave);
+        borderLayer.remove();
+        fillLayer.remove();
+        glowLayer.remove();
+      }
+    };
+  }
+
+  /* ================= 初始化 ================= */
+  function init() {
+    renderHero();
+    buildTabs($("#expTabs"), $("#expPanels"), resume.experiences, renderExpPanel);
+    buildTabs($("#projTabs"), $("#projPanels"), resume.projects, renderProjPanel);
+    renderSkills();
+    renderEducation();
+    renderInterests();
+    createDepthCarousel($("#depthCarousel"), {
+      items: (resume.interestsCarousel || []).map(it => typeof it === 'string' ? { image: it } : it),
+      cardWidth: 260,
+      cardHeight: 340,
+      depth: 200,
+      spread: 80,
+      tilt: 22,
+      tint: '#05060a',
+      blur: 5
+    });
+    renderSummary();
+    // 为所有卡片应用鼠标跟随发光边框
+    $$('.hero-contact, .exp-item, .proj-card, .skill-card, .edu-card, .cert-list li, .summary-card, .interests-card').forEach(card => {
+      createBorderGlow(card, {
+        colors: ['#818cf8', '#c084fc', '#38bdf8'],
+        glowColor: '262 83 76',
+        glowRadius: 24,
+        coneSpread: 25,
+        edgeSensitivity: 26
+      });
+    });
+    $("#year").textContent = new Date().getFullYear();
+    initReveal();
+    animateBars();
+    initAurora();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+</script>
+</body>
+</html>
